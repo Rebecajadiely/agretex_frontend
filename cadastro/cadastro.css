@@ -1,0 +1,36 @@
+/* Tela de cadastro: usa o mesmo visual do login (../login/login.css). */
+/* Aqui ficam só os ajustes para o formulário mais comprido. */
+
+.cartao { padding: 44px 56px; }
+.cartao h2 { font-size: 32px; }
+
+form { margin-top: 28px; }
+
+label { margin-bottom: 10px; }
+
+.campo { margin-bottom: 20px; }
+.campo.com-dica { margin-bottom: 8px; }
+
+.dica {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+.dica.erro { color: #b3261e; font-weight: 600; }
+
+.nota {
+  margin: -4px 0 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--creme);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.botao { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .cartao { padding: 32px 24px; }
+}

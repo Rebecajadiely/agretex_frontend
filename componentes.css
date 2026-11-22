@@ -1,0 +1,151 @@
+/* Componentes compartilhados por todas as telas do sistema (menos login e cadastro).
+   Carregue DEPOIS do CSS da tela.
+   Obs.: o tela_inicial.css pinta TODO elemento com a cor grafite (* { color }),
+   por isso as cores de texto abaixo são aplicadas direto em cada elemento. */
+
+/* ---------- Geral: Dica do dia maior ---------- */
+.dica {
+    padding: 18px 16px;
+    gap: 12px;
+    border-radius: 14px;
+}
+.dica > :is(i, svg) { width: 34px; height: 34px; padding: 7px; }
+.dica strong { font-size: 14px; }
+.dica p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; }
+
+/* ---------- Geral: card do canto (aviso "Material cadastrado", "Entrada registrada"...) ---------- */
+.aviso {
+    min-width: 300px;
+    max-width: min(480px, calc(100vw - 32px));
+    padding: 22px 26px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-width: 2px;
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+}
+
+/* Observações e textos de apoio, que estavam entre 9 e 10 px */
+.alerta strong { font-size: 13px; }
+.alerta small { font-size: 12px; line-height: 1.5; }
+.campo > small { font-size: 12px; }
+.sub, .painel .sub { font-size: 13px; }
+
+/* ---------- Cabeçalho clicável ---------- */
+.perfil-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.perfil-link:hover { background-color: var(--ameixa-suave); }
+.perfil-link:focus-visible { outline: 2px solid var(--ameixa); outline-offset: 2px; }
+.perfil-link > :is(i, svg) { width: 15px; height: 15px; }
+.topo .notificacao { cursor: pointer; }
+.topo .notificacao:hover { border-color: var(--ameixa); }
+
+/* ---------- Botão do menu (só aparece no celular) ---------- */
+.menu-botao {
+    display: none;
+    width: 40px; height: 40px;
+    margin-right: 12px;
+    align-items: center; justify-content: center;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.menu-botao:hover { border-color: var(--ameixa); }
+.menu-botao :is(i, svg) { width: 20px; height: 20px; color: var(--ameixa); }
+.menu-botao:focus-visible { outline: 2px solid var(--ameixa); outline-offset: 2px; }
+
+.menu-fundo { display: none; }
+
+/* ---------- Menu lateral no celular: abre como gaveta ---------- */
+@media (max-width: 700px) {
+    aside {
+        display: block;
+        z-index: 50;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        visibility: hidden;
+    }
+    body.menu-aberto aside {
+        transform: none;
+        visibility: visible;
+        box-shadow: 0 0 40px rgba(0, 0, 0, .25);
+    }
+    body.menu-aberto { overflow: hidden; }
+
+    .menu-fundo {
+        position: fixed; inset: 0; z-index: 40;
+        background-color: var(--veu, color-mix(in srgb, var(--grafite) 45%, transparent));
+    }
+    body.menu-aberto .menu-fundo { display: block; }
+
+    /* a dica sai do rodapé fixo e acompanha o menu, para não cobrir os links */
+    aside .dica { position: static; margin-top: 28px; }
+
+    .menu-botao { display: flex; }
+    .topo .titulo-pagina { flex: 1; min-width: 0; }
+    .topo .titulo-pagina h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topo .perfil { gap: 8px; }
+}
+
+@media (max-width: 520px) {
+    .perfil-link .dados-usuario,
+    .perfil-link > :is(i, svg) { display: none; }
+    .perfil-link { padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    aside { transition: none; }
+}
+
+/* ---------- Janela de confirmação ao sair ---------- */
+.confirmar-fundo {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background-color: var(--veu, color-mix(in srgb, var(--grafite) 45%, transparent));
+}
+.confirmar-fundo[hidden] { display: none; }
+
+.confirmar {
+    width: 100%; max-width: 400px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 14px;
+    background-color: var(--branco);
+    border-radius: 14px;
+}
+.confirmar small {
+    display: block;
+    font-size: 9px; font-weight: bold; letter-spacing: 1.25px;
+    color: var(--secundario);
+}
+.confirmar h2 { margin: 0; font-family: Poppins, sans-serif; font-size: 18px; font-weight: 500; }
+.confirmar p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--secundario); }
+.confirmar-botoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.confirmar-botoes button {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: Inter, sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer;
+}
+.confirmar-cancelar { background-color: var(--branco); border: 1px solid var(--borda); }
+.confirmar-cancelar:hover { border-color: var(--ameixa); }
+.confirmar-ok { background-color: var(--ameixa); border: 1px solid var(--ameixa); color: var(--branco); }
+.confirmar-ok:hover { background-color: color-mix(in srgb, var(--ameixa) 88%, black); }
+.confirmar-botoes button:focus-visible { outline: 2px solid var(--ameixa); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+    .confirmar-botoes { flex-direction: column-reverse; }
+    .confirmar-botoes button { width: 100%; }
+}

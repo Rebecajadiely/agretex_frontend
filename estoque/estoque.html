@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Controle de estoque</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="estoque.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="estoque.html" class="ativo" aria-current="page"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" hidden>3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+        <div class="dica">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <strong>Dica do estoque</strong>
+                <p>Revise seu estoque antes de planejar novas compras.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Controle de estoque</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="cabecalho-estoque">
+                    <div>
+                        <h1>Controle de estoque</h1>
+                        <p>Gerencie seus materiais, entradas e saídas.</p>
+                    </div>
+                    <div class="acoes-cabecalho">
+                        <button class="botao-secundario" id="abrir-material" type="button">
+                            <i data-lucide="package-plus"></i> Novo material
+                        </button>
+                        <button class="botao-principal" id="abrir-movimentacao" type="button">
+                            <i data-lucide="plus"></i> Registrar entrada/saída
+                        </button>
+                    </div>
+                </section>
+
+                <section class="resumo-cards" aria-label="Resumo do estoque">
+                    <div class="resumo-card">
+                        <div class="resumo-icone"><i data-lucide="package"></i></div>
+                        <div class="resumo-texto">
+                            <small>Itens cadastrados</small>
+                            <div><strong id="resumo-total">0</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="resumo-card">
+                        <div class="resumo-icone"><i data-lucide="circle-check"></i></div>
+                        <div class="resumo-texto">
+                            <small>Estoque saudável</small>
+                            <div><strong id="resumo-saudavel">0</strong><span id="resumo-percentual"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="resumo-card atencao">
+                        <div class="resumo-icone"><i data-lucide="info"></i></div>
+                        <div class="resumo-texto">
+                            <small>Precisam de atenção</small>
+                            <div><strong id="resumo-atencao">0</strong><span id="resumo-critico"></span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="painel tabela-painel">
+                    <div class="filtros">
+                        <label class="busca">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="busca" placeholder="Pesquisar material..." autocomplete="off" aria-label="Pesquisar material">
+                        </label>
+
+                        <select id="filtro-status" class="seletor" aria-label="Filtrar por situação">
+                            <option value="">Todos</option>
+                            <option value="disponivel">Disponível</option>
+                            <option value="critico">Crítico</option>
+                            <option value="esgotado">Esgotado</option>
+                        </select>
+
+                        <span class="contagem" id="contagem"></span>
+                    </div>
+
+                    <div class="tabela-rolagem">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade</th>
+                                    <th>Unidade</th>
+                                    <th>Preço unitário</th>
+                                    <th>Valor em estoque</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="linhas"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Janela: Registrar movimentação -->
+    <div class="modal-fundo flutuante" id="modal-movimentacao" hidden>
+        <form class="modal" id="form-movimentacao" role="dialog" aria-modal="true" aria-labelledby="mov-titulo" novalidate>
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">ESTOQUE</small>
+                    <h2 id="mov-titulo">Registrar movimentação</h2>
+                </div>
+                <button type="button" class="fechar" data-fechar aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="tipo" role="radiogroup" aria-label="Tipo de movimentação">
+                <label>
+                    <input type="radio" name="tipo" value="entrada" checked>
+                    <span>Entrada</span>
+                </label>
+                <label>
+                    <input type="radio" name="tipo" value="saida">
+                    <span>Saída</span>
+                </label>
+            </div>
+
+            <label class="campo">
+                <span>Material</span>
+                <select id="mov-material" class="seletor"></select>
+                <small id="mov-disponivel"></small>
+            </label>
+
+            <label class="campo">
+                <span>Quantidade</span>
+                <input type="text" id="mov-quantidade" inputmode="decimal" placeholder="Ex.: 10" autocomplete="off">
+            </label>
+
+            <label class="campo">
+                <span>Observação (opcional)</span>
+                <input type="text" id="mov-obs" placeholder="Adicione uma observação" autocomplete="off" maxlength="120">
+            </label>
+
+            <p class="erro" id="mov-erro" role="alert" hidden></p>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-secundario" data-fechar>Cancelar</button>
+                <button type="submit" class="botao-principal" id="mov-confirmar">Confirmar entrada</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Janela: Novo material -->
+    <div class="modal-fundo flutuante" id="modal-material" hidden>
+        <form class="modal" id="form-material" role="dialog" aria-modal="true" aria-labelledby="mat-titulo" novalidate>
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">ESTOQUE</small>
+                    <h2 id="mat-titulo">Novo material</h2>
+                </div>
+                <button type="button" class="fechar" data-fechar aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <label class="campo">
+                <span>Nome do material</span>
+                <input type="text" id="mat-nome" placeholder="Ex.: Tecido Tricoline Azul" autocomplete="off" maxlength="80">
+            </label>
+
+            <div class="campos-duplos">
+                <label class="campo">
+                    <span>Categoria</span>
+                    <input type="text" id="mat-categoria" list="mat-categorias" placeholder="Ex.: Tecidos" autocomplete="off" maxlength="40">
+                    <datalist id="mat-categorias"></datalist>
+                </label>
+                <label class="campo">
+                    <span>Unidade</span>
+                    <input type="text" id="mat-unidade" list="mat-unidades" placeholder="Ex.: metros" autocomplete="off" maxlength="20">
+                    <datalist id="mat-unidades">
+                        <option value="metros"></option>
+                        <option value="unidades"></option>
+                        <option value="cones"></option>
+                        <option value="rolos"></option>
+                        <option value="pacotes"></option>
+                        <option value="kg"></option>
+                    </datalist>
+                </label>
+            </div>
+
+            <div class="campos-duplos">
+                <label class="campo">
+                    <span id="mat-rotulo-qtd">Quantidade inicial</span>
+                    <input type="text" id="mat-quantidade" inputmode="decimal" placeholder="0" autocomplete="off">
+                </label>
+                <label class="campo">
+                    <span>Estoque mínimo</span>
+                    <input type="text" id="mat-minimo" inputmode="decimal" placeholder="0" autocomplete="off">
+                </label>
+            </div>
+
+            <p class="texto-modal" id="mat-dica-qtd" hidden>Para mudar a quantidade, registre uma entrada ou saída: assim o histórico sempre bate com o estoque.</p>
+
+            <label class="campo">
+                <span>Custo por unidade (R$)</span>
+                <input type="text" id="mat-custo" inputmode="decimal" placeholder="0,00" autocomplete="off">
+            </label>
+
+            <p class="erro" id="mat-erro" role="alert" hidden></p>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-secundario" data-fechar>Cancelar</button>
+                <button type="submit" class="botao-principal" id="mat-confirmar">Cadastrar material</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Janela: Excluir material -->
+    <div class="modal-fundo flutuante" id="modal-excluir" hidden>
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="exc-titulo" aria-describedby="exc-texto">
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">ESTOQUE</small>
+                    <h2 id="exc-titulo">Excluir material?</h2>
+                </div>
+                <button type="button" class="fechar" data-fechar aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <p class="texto-modal" id="exc-texto"></p>
+
+            <p class="erro" id="exc-erro" role="alert" hidden></p>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-secundario" data-fechar>Cancelar</button>
+                <button type="button" class="botao-principal perigo" id="exc-confirmar">Excluir material</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Janela: Ver detalhes -->
+    <div class="modal-fundo flutuante" id="modal-detalhes" hidden>
+        <div class="modal" role="dialog" aria-modal="false" aria-labelledby="det-titulo">
+            <div class="modal-topo" id="det-alca" title="Arraste para mover o card">
+                <div>
+                    <small class="eyebrow">DETALHES DO MATERIAL</small>
+                    <h2 id="det-titulo"></h2>
+                </div>
+                <button type="button" class="fechar" data-fechar aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <dl class="detalhes" id="det-lista"></dl>
+
+            <div>
+                <small class="eyebrow">ÚLTIMAS MOVIMENTAÇÕES</small>
+                <ul class="historico" id="det-historico"></ul>
+            </div>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-principal" id="det-movimentar">Registrar movimentação</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+    <script src="../script.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="../api.js"></script>
+    <script src="estoque.js"></script>
+</body>
+</html>

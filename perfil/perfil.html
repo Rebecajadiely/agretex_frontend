@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Meu perfil</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="perfil.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" id="badge-menu">3</span></a>
+            <a href="perfil.html" class="ativo" aria-current="page"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Meu perfil</h2>
+            </div>
+
+            <div class="perfil">
+                <a class="notificacao" href="../notificacoes/notificacoes.html" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </a>
+
+                <div class="avatar" data-avatar>MS</div>
+
+                <div class="dados-usuario">
+                    <strong data-perfil="nome">Maria Silva</strong>
+                    <span data-perfil="ocupacao">Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container container-perfil">
+
+                <section class="cabecalho-perfil">
+                    <div>
+                        <h1>Meu perfil</h1>
+                        <p>Gerencie seus dados e preferências.</p>
+                    </div>
+                    <a href="../login/login.html" class="botao-secundario" id="btnSairConta">
+                        <i data-lucide="log-out"></i> Sair da conta
+                    </a>
+                </section>
+
+                <!-- Cartão do usuário -->
+                <section class="painel cartao-usuario">
+                    <div class="avatar avatar-grande" data-avatar>MS</div>
+
+                    <div class="cartao-texto">
+                        <h2 data-perfil="nome">Maria Silva</h2>
+                        <p id="subtitulo">Proprietária · Ateliê Maria Silva</p>
+                        <small>Membro desde março de 2024</small>
+                    </div>
+
+                    <button class="botao-secundario" id="btnFoto" type="button">Alterar foto</button>
+                    <input type="file" id="arquivoFoto" accept="image/*" hidden>
+                </section>
+
+                <div class="colunas-perfil">
+
+                    <!-- Dados pessoais -->
+                    <section class="painel">
+                        <div class="painel-cabecalho">
+                            <div class="icone-quadrado"><i data-lucide="user-round"></i></div>
+                            <div>
+                                <h3>Dados pessoais</h3>
+                                <small>Suas informações de cadastro</small>
+                            </div>
+                        </div>
+
+                        <form id="formPerfil" novalidate>
+                            <div class="row">
+                                <label>Nome completo
+                                    <input id="nome" type="text" maxlength="60" autocomplete="name">
+                                </label>
+                                <label>E-mail
+                                    <input id="email" type="email" maxlength="80" autocomplete="email">
+                                </label>
+                            </div>
+
+                            <div class="row">
+                                <label>Ocupação
+                                    <input id="ocupacao" type="text" maxlength="40">
+                                </label>
+                                <label>Nome da confecção
+                                    <input id="confeccao" type="text" maxlength="60">
+                                </label>
+                            </div>
+
+                            <div class="form-rodape">
+                                <span class="err" id="err" role="alert"></span>
+                                <button type="submit" class="botao-principal">Salvar alterações</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Coluna da direita -->
+                    <div class="coluna-direita">
+
+                        <section class="painel">
+                            <div class="painel-cabecalho">
+                                <div class="icone-quadrado"><i data-lucide="bell"></i></div>
+                                <div>
+                                    <h3>Notificações</h3>
+                                    <small>Escolha o que deseja receber</small>
+                                </div>
+                            </div>
+
+                            <ul class="preferencias">
+                                <li>
+                                    <div>
+                                        <strong>Alertas de estoque</strong>
+                                        <small>Avise quando um item estiver acabando</small>
+                                    </div>
+                                    <button class="chave" type="button" role="switch" aria-checked="true" data-pref="estoque" aria-label="Alertas de estoque"><span></span></button>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Resumo por e-mail</strong>
+                                        <small>Receba um resumo semanal</small>
+                                    </div>
+                                    <button class="chave" type="button" role="switch" aria-checked="true" data-pref="email" aria-label="Resumo por e-mail"><span></span></button>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Dicas do Agretex</strong>
+                                        <small>Novidades e sugestões de uso</small>
+                                    </div>
+                                    <button class="chave" type="button" role="switch" aria-checked="false" data-pref="dicas" aria-label="Dicas do Agretex"><span></span></button>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section class="painel">
+                            <div class="painel-cabecalho">
+                                <div class="icone-quadrado"><i data-lucide="moon"></i></div>
+                                <div>
+                                    <h3>Aparência</h3>
+                                    <small>Escolha como o Agretex aparece para você</small>
+                                </div>
+                            </div>
+
+                            <ul class="preferencias">
+                                <li>
+                                    <div>
+                                        <strong>Modo escuro</strong>
+                                        <small>Usa um fundo escuro em todas as telas</small>
+                                    </div>
+                                    <button class="chave" type="button" role="switch" aria-checked="false" data-alternar-tema aria-label="Modo escuro"><span></span></button>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section class="painel lista-links">
+                            <a href="#" class="link-linha" data-em-breve>
+                                <i data-lucide="life-buoy"></i>
+                                <div><strong>Ajuda e suporte</strong><small>Fale com a nossa equipe</small></div>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                            <a href="#" class="link-linha" data-em-breve>
+                                <i data-lucide="info"></i>
+                                <div><strong>Sobre o Agretex</strong><small>Versão 1.0.0</small></div>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                            <a href="#" class="link-linha" data-em-breve>
+                                <i data-lucide="settings"></i>
+                                <div><strong>Privacidade e termos</strong><small>Consulte nossos documentos</small></div>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </section>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+    <script src="../script.js"></script>
+    <script src="../api.js"></script>
+    <script src="perfil.js"></script>
+</body>
+</html>

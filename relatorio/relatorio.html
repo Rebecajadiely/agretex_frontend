@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Relatório mensal</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="relatorio.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="relatorio.html" class="ativo" aria-current="page"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" hidden>3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+        <div class="dica">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <strong>Dica do relatório</strong>
+                <p>Registre cada compra como entrada no estoque para o relatório contar o gasto.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Relatório mensal</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="cabecalho-relatorio">
+                    <div>
+                        <h1>Relatório mensal</h1>
+                        <p>Veja quanto sua confecção gastou e ganhou em cada mês.</p>
+                    </div>
+
+                    <div class="seletor-mes" role="group" aria-label="Escolher mês">
+                        <button type="button" class="botao-secundario icone" id="mes-anterior" aria-label="Mês anterior">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <select id="sel-mes" class="seletor" aria-label="Mês"></select>
+                        <select id="sel-ano" class="seletor" aria-label="Ano"></select>
+                        <button type="button" class="botao-secundario icone" id="mes-seguinte" aria-label="Próximo mês">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <p class="erro-relatorio" id="erro" role="alert" hidden></p>
+
+                <section class="resumo-relatorio" aria-label="Resumo do mês">
+                    <div class="resumo-card">
+                        <div class="resumo-icone gasto"><i data-lucide="arrow-down-right"></i></div>
+                        <div class="resumo-texto">
+                            <small>Gastos</small>
+                            <strong id="v-gastos">R$ 0,00</strong>
+                            <em>Entradas de estoque no mês</em>
+                        </div>
+                    </div>
+
+                    <div class="resumo-card">
+                        <div class="resumo-icone ganho"><i data-lucide="arrow-up-right"></i></div>
+                        <div class="resumo-texto">
+                            <small>Ganhos</small>
+                            <strong id="v-ganhos">R$ 0,00</strong>
+                            <em id="v-pedidos">0 peças produzidas</em>
+                        </div>
+                    </div>
+
+                    <div class="resumo-card" id="card-saldo">
+                        <div class="resumo-icone"><i data-lucide="wallet"></i></div>
+                        <div class="resumo-texto">
+                            <small>Saldo do mês</small>
+                            <strong id="v-saldo">R$ 0,00</strong>
+                            <em id="v-situacao">Ganhos menos gastos</em>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="painel comparativo">
+                    <h3 id="titulo-mes">Gastos x ganhos</h3>
+
+                    <div class="barra-linha">
+                        <span>Gastos</span>
+                        <div class="trilho"><div class="barra gasto" id="barra-gastos"></div></div>
+                        <b id="barra-gastos-valor">R$ 0,00</b>
+                    </div>
+                    <div class="barra-linha">
+                        <span>Ganhos</span>
+                        <div class="trilho"><div class="barra ganho" id="barra-ganhos"></div></div>
+                        <b id="barra-ganhos-valor">R$ 0,00</b>
+                    </div>
+                </section>
+
+                <section class="painel historico">
+                    <div class="historico-topo">
+                        <h3>Movimentação</h3>
+                        <div class="legenda">
+                            <span><i class="ponto gasto"></i> Gastos</span>
+                            <span><i class="ponto ganho"></i> Ganhos</span>
+                        </div>
+                    </div>
+                    <div class="colunas" id="colunas"></div>
+                    <p class="dica-historico">Clique em um mês para ver os detalhes dele.</p>
+                </section>
+
+                <section class="painel movimentos" aria-labelledby="mov-titulo">
+                    <div class="movimentos-topo">
+                        <div>
+                            <h3 id="mov-titulo">Histórico de entradas e saídas</h3>
+                            <p id="mov-sub">Movimentações do estoque no mês escolhido.</p>
+                        </div>
+                        <select id="filtro-tipo" class="seletor" aria-label="Filtrar por tipo">
+                            <option value="">Entradas e saídas</option>
+                            <option value="ENTRADA">Só entradas</option>
+                            <option value="SAIDA">Só saídas</option>
+                        </select>
+                    </div>
+
+                    <div class="tabela-rolagem">
+                        <table class="tabela-mov">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Material</th>
+                                    <th>Quantidade</th>
+                                    <th>Valor</th>
+                                    <th>Observação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mov-linhas">
+                                <tr><td colspan="6" class="vazio">Carregando…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="painel nota-calculo">
+                    <i data-lucide="info"></i>
+                    <div>
+                        <strong>Como o relatório é calculado</strong>
+                        <ul>
+                            <li><b>Gastos:</b> soma das <b>entradas</b> registradas no Estoque no mês (quantidade × custo da unidade). O cadastro de um material novo não conta como gasto.</li>
+                            <li><b>Ganhos:</b> soma dos lotes de produção <b>finalizados</b> no mês (peças do lote × preço de venda do produto). Lote em andamento não conta, e produto sem preço de venda conta como R$ 0,00.</li>
+                            <li><b>Saldo:</b> ganhos menos gastos (pode ficar negativo).</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="../api.js"></script>
+    <script src="relatorio.js"></script>
+</body>
+</html>

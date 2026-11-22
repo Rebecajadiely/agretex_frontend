@@ -1,0 +1,51 @@
+/* Tela "Dá para produzir?" — reaproveita ../estoque/estoque.css (botões, campos, tabela, chips) */
+
+.painel.consulta { margin-bottom: 20px; }
+.consulta-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+
+.seletor-viab {
+    padding: 11px 12px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+}
+.seletor-viab:focus { outline: 0; border-color: var(--ameixa); }
+
+.erro-viab { margin: 14px 0 0; font-size: 13px; color: var(--baixo-texto); }
+
+.resultado { padding: 0; overflow: hidden; }
+.resultado-topo {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    padding: 22px; border-bottom: 1px solid var(--borda);
+}
+.resultado-topo h2 { margin: 0; }
+.resultado-topo p { margin: 6px 0 0; font-size: 13px; }
+
+.resultado-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.resultado-acoes .botao-secundario { padding: 8px 14px; }
+.resultado-acoes .botao-secundario :is(i, svg) { width: 15px; height: 15px; color: var(--ameixa); }
+
+.veredito {
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.veredito.sim { background-color: var(--disponivel-fundo); color: var(--disponivel-texto); }
+.veredito.nao { background-color: var(--mostarda-suave); border: 1px solid var(--mostarda); color: var(--baixo-texto); }
+
+.tabela-viab { min-width: 560px; }
+.tabela-viab td.falta-sim { color: var(--baixo-texto); font-weight: 600; }
+
+.resultado-rodape {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 22px; border-top: 1px solid var(--borda);
+}
+.resultado-rodape small { color: var(--secundario); font-size: 12px; }
+.resultado-rodape strong { font-family: poppins, sans-serif; font-size: 20px; }
+
+@media (max-width: 700px) {
+    .consulta-form { grid-template-columns: 1fr; }
+    .resultado-topo { flex-direction: column; }
+    .resultado-acoes { justify-content: flex-start; }
+}

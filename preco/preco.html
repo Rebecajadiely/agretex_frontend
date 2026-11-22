@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Sugerir preço</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="preco.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="preco.html" class="ativo" aria-current="page"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" hidden>3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+        <div class="dica">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <strong>Dica do preço</strong>
+                <p>Revise seu estoque antes de planejar novas compras.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Sugerir preço</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="cabecalho-preco">
+                    <div>
+                        <h1>Sugerir preço</h1>
+                        <p>Calcule um valor justo para o seu trabalho e para o seu negócio.</p>
+                    </div>
+                    <button class="botao-secundario" id="btnHelp" type="button">
+                        <i data-lucide="circle-help"></i> Como calculamos?
+                    </button>
+                </section>
+
+                <div class="paineis-preco">
+
+                    <!-- Formulário -->
+                    <section class="painel">
+                        <span class="eyebrow">DADOS DA PEÇA</span>
+                        <h3>Informações para o cálculo</h3>
+                        <p class="sub">Preencha os custos e o tempo investido na produção.</p>
+
+                        <form id="form" novalidate>
+                            <div class="row">
+                                <label>Modelo
+                                    <input id="modelo" type="text" maxlength="40" value="Vestido midi">
+                                </label>
+                                <label>Material principal
+                                    <select id="material" class="seletor"></select>
+                                </label>
+                            </div>
+
+                            <div class="row">
+                                <label>Quantidade usada
+                                    <span class="campo"><i id="unidadeMaterial">un</i><input id="qtdMaterial" type="number" min="0" step="0.1" placeholder="0" inputmode="decimal"></span>
+                                </label>
+                                <label>Custo dos materiais
+                                    <span class="campo"><i>R$</i><input id="custo" type="number" min="0" step="0.01" value="82" inputmode="decimal"></span>
+                                </label>
+                            </div>
+
+                            <div class="secundario" id="blocoSecundario" hidden>
+                                <div class="secundario-topo">
+                                    <span class="eyebrow">MATERIAL SECUNDÁRIO</span>
+                                    <button type="button" class="link-remover" id="removerSecundario">Remover</button>
+                                </div>
+                                <div class="row">
+                                    <label>Material secundário
+                                        <select id="materialSec" class="seletor"></select>
+                                    </label>
+                                    <label>Quantidade usada
+                                        <span class="campo"><i id="unidadeSec">un</i><input id="qtdSecundario" type="number" min="0" step="0.1" placeholder="0" inputmode="decimal"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="button" class="botao-secundario" id="addSecundario">
+                                <i data-lucide="plus"></i> Adicionar material secundário
+                            </button>
+                            <p class="aviso-material" id="avisoMaterial" hidden>Cadastre mais de um material em Compras para usar um material secundário.</p>
+
+                            <div class="row">
+                                <label>Horas de trabalho
+                                    <span class="campo"><i>horas</i><input id="horas" type="number" min="0" step="0.5" value="5" inputmode="decimal"></span>
+                                </label>
+                            </div>
+
+                            <div class="margem">
+                                <div class="margem-topo"><label for="margem">Margem desejada</label><strong id="margemVal">35%</strong></div>
+                                <input id="margem" type="range" min="10" max="80" step="1" value="35">
+                                <div class="escala"><span>10%</span><span>80%</span></div>
+                            </div>
+
+                            <div class="err" id="err" role="alert"></div>
+
+                            <button type="submit" class="botao-principal">
+                                <i data-lucide="calculator"></i> Sugerir preço
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Resultado -->
+                    <section class="painel resultado" aria-live="polite">
+                        <div class="res-topo">
+                            <div class="card-icone"><i data-lucide="tag"></i></div>
+                            <div>
+                                <span class="eyebrow">RESULTADO DA SIMULAÇÃO</span>
+                                <h3>Preço sugerido</h3>
+                            </div>
+                        </div>
+
+                        <div class="caixa-preco">
+                            <small>Valor recomendado para venda</small>
+                            <strong id="preco">R$ 0,00</strong>
+                            <small id="paraModelo">para Vestido midi</small>
+                        </div>
+
+                        <div class="numeros">
+                            <div><small>Lucro estimado</small><strong id="lucro">R$ 0,00</strong></div>
+                            <div><small>Margem aplicada</small><strong id="margemAp">0%</strong></div>
+                        </div>
+
+                        <h4>Resumo dos custos</h4>
+                        <dl class="custos">
+                            <div><dt id="lblMat">Materiais</dt><dd id="cMat">R$ 0,00</dd></div>
+                            <div><dt id="lblMao">Mão de obra</dt><dd id="cMao">R$ 0,00</dd></div>
+                            <div class="total"><dt>Custo total</dt><dd id="cTotal">R$ 0,00</dd></div>
+                        </dl>
+
+                        <div class="alerta">
+                            <i data-lucide="info"></i>
+                            <div><small>Esta é uma sugestão. Considere também seu mercado e o valor percebido da peça para que você tenha um lucro real.</small></div>
+                        </div>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Janela: como calculamos -->
+    <dialog id="dlg">
+        <div class="dlg-corpo">
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">SUGERIR PREÇO</small>
+                    <h3>Como calculamos?</h3>
+                </div>
+                <button type="button" class="fechar" id="dlgX" aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <p>O preço sugerido soma seus custos e aplica a margem que você escolheu:</p>
+            <ol>
+                <li><b>Mão de obra</b> = horas de trabalho × valor da hora (<span id="dlgHora">R$ 12,00</span>).</li>
+                <li><b>Custo total</b> = materiais + mão de obra.</li>
+                <li><b>Preço sugerido</b> = custo total × (1 + margem).</li>
+            </ol>
+            <p id="dlgExemplo"></p>
+
+            <div class="modal-rodape">
+                <button class="botao-principal" id="dlgClose" type="button">Entendi</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../script.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="../api.js"></script>
+    <script src="preco.js"></script>
+</body>
+</html>

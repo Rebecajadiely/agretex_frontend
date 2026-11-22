@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Notificações</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="notificacoes.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="notificacoes.html" class="ativo" aria-current="page"><i data-lucide="bell"></i> Notificações <span class="badge" id="badge-menu">3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+        
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Notificações</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" id="sino" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="boas-vindas">
+                    <div>
+                        <span class="data">CENTRAL DE AVISOS</span>
+                        <h1>Notificações</h1>
+                        <p id="subtitulo">Fique por dentro do que acontece no seu negócio.</p>
+                    </div>
+                    <div class="acoes-topo">
+                        <button class="botao-secundario" id="marcar-todas">
+                            <i data-lucide="check-check"></i> Marcar todas como lidas
+                        </button>
+                    </div>
+                </section>
+
+                <div class="paineis">
+
+                    <section class="painel">
+                        <div class="painel-topo">
+                            <div>
+                                <h2>Todas as notificações</h2>
+                                <p>Alertas e movimentações recentes</p>
+                            </div>
+                            <i data-lucide="bell"></i>
+                        </div>
+
+                        <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar notificações">
+                            <button class="filtro ativo" data-filtro="todas" role="tab">Todas <span data-conta="todas">0</span></button>
+                            <button class="filtro" data-filtro="nao-lidas" role="tab">Não lidas <span data-conta="nao-lidas">0</span></button>
+                            <button class="filtro" data-filtro="estoque" role="tab">Estoque <span data-conta="estoque">0</span></button>
+                            <button class="filtro" data-filtro="compras" role="tab">Compras <span data-conta="compras">0</span></button>
+                            <button class="filtro" data-filtro="precos" role="tab">Preços <span data-conta="precos">0</span></button>
+                        </div>
+
+                        <div id="lista-notificacoes"></div>
+                    </section>
+
+                    <section class="painel resumo">
+                        <div class="painel-topo">
+                            <div>
+                                <h2>Resumo</h2>
+                                <p>Visão rápida dos avisos</p>
+                            </div>
+                            <i data-lucide="inbox"></i>
+                        </div>
+
+                        <div class="total"><strong id="resumo-nao-lidas">0</strong><small>não lidas</small></div>
+
+                        <div class="saude"><small>Notificações lidas</small><strong id="resumo-lidas">0 de 0</strong></div>
+                        <div class="barra"><div id="resumo-barra" style="width: 0%"></div></div>
+
+                        <ul class="categorias">
+                            <li>
+                                <div class="item-icone"><i data-lucide="package"></i></div>
+                                <span>Estoque</span><strong data-conta="estoque">0</strong>
+                            </li>
+                            <li>
+                                <div class="item-icone"><i data-lucide="shopping-bag"></i></div>
+                                <span>Compras</span><strong data-conta="compras">0</strong>
+                            </li>
+                            <li>
+                                <div class="item-icone"><i data-lucide="tag"></i></div>
+                                <span>Preços</span><strong data-conta="precos">0</strong>
+                            </li>
+                        </ul>
+
+                        <div class="alerta" id="resumo-alerta" hidden>
+                            <i data-lucide="info"></i>
+                            <div><strong id="alerta-titulo">1 alerta precisa de atenção</strong><small>Confira antes de planejar novas compras.</small></div>
+                        </div>
+
+                        <button class="botao" id="limpar-lidas">Limpar notificações lidas</button>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../api.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="notificacoes.js"></script>
+</body>
+</html>

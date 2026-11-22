@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Dá para produzir?</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="../estoque/estoque.css">
+    <link rel="stylesheet" href="viabilidade.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="../compras/compras.html"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="viabilidade.html" class="ativo" aria-current="page"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" hidden>3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+        <div class="dica">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <strong>Dica de produção</strong>
+                <p>Revise seu estoque antes de planejar novas compras.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Dá para produzir?</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="cabecalho-estoque">
+                    <div>
+                        <h1>Dá para produzir?</h1>
+                        <p>Veja se o estoque de matéria-prima cobre a produção antes de aceitar um pedido.</p>
+                    </div>
+                </section>
+
+                <section class="painel consulta">
+                    <form id="form-consulta" class="consulta-form" novalidate>
+                        <label class="campo">
+                            <span>Produto</span>
+                            <select id="produto" class="seletor-viab" required>
+                                <option value="">Carregando…</option>
+                            </select>
+                        </label>
+                        <label class="campo">
+                            <span>Quantidade</span>
+                            <input id="quantidade" type="number" min="1" step="1" value="10" required>
+                        </label>
+                        <button class="botao-principal" id="consultar" type="submit">
+                            <i data-lucide="search"></i> Consultar
+                        </button>
+                    </form>
+                    <p class="erro-viab" id="erro" role="alert" hidden></p>
+                </section>
+
+                <section class="painel resultado" id="resultado" hidden aria-live="polite">
+                    <div class="resultado-topo">
+                        <div>
+                            <h2 id="res-titulo"></h2>
+                            <p id="res-sub"></p>
+                        </div>
+                        <div class="resultado-acoes">
+                            <span class="veredito" id="res-veredito"></span>
+                            <button class="botao-secundario" id="nova-consulta" type="button">
+                                <i data-lucide="rotate-ccw"></i> Nova consulta
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tabela-rolagem">
+                        <table class="tabela-viab">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Necessário</th>
+                                    <th>Em estoque</th>
+                                    <th>Falta</th>
+                                    <th>Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="res-corpo"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="resultado-rodape">
+                        <small>Custo de produção (materiais + mão de obra)</small>
+                        <strong id="res-custo"></strong>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="../api.js"></script>
+    <script src="viabilidade.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agretex · Planejar compras</title>
+
+    <script src="../autenticacao.js"></script>
+    <script src="../tema.js"></script>
+
+    <link rel="stylesheet" href="../tela_inicial/tela_inicial.css">
+    <link rel="stylesheet" href="compras.css">
+    <link rel="stylesheet" href="../componentes.css">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="../assets/agretex_logo.svg" alt="Agretex">
+        </div>
+
+        <p class="menu-titulo">MENU PRINCIPAL</p>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../tela_inicial/tela_inicial.html"><i data-lucide="house"></i> Início</a>
+            <a href="../estoque/estoque.html"><i data-lucide="package"></i> Estoque</a>
+            <a href="compras.html" class="ativo" aria-current="page"><i data-lucide="shopping-bag"></i> Compras</a>
+            <a href="../preco/preco.html"><i data-lucide="tag"></i> Sugerir preço</a>
+            <a href="../viabilidade/viabilidade.html"><i data-lucide="factory"></i> Dá para produzir?</a>
+            <a href="../relatorio/relatorio.html"><i data-lucide="trending-up"></i> Relatório</a>
+        </nav>
+
+        <hr class="divisor">
+
+        <p class="menu-titulo">CONTA</p>
+        <nav class="menu" aria-label="Conta">
+            <a href="../notificacoes/notificacoes.html"><i data-lucide="bell"></i> Notificações <span class="badge" hidden>3</span></a>
+            <a href="../perfil/perfil.html"><i data-lucide="user-round"></i> Perfil</a>
+            <a href="../login/login.html" id="sair"><i data-lucide="log-out"></i> Sair</a>
+        </nav>
+
+        <div class="dica">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <strong>Dica de compras</strong>
+                <p>Revise seu estoque antes de planejar novas compras.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="conteudo-principal">
+        <header class="topo">
+            <div class="titulo-pagina">
+                <small>AGRETEX</small>
+                <h2>Planejar compras</h2>
+            </div>
+
+            <div class="perfil">
+                <button class="notificacao" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">MS</div>
+
+                <div class="dados-usuario">
+                    <strong>Maria Silva</strong>
+                    <span>Proprietária</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+
+                <section class="cabecalho-compras">
+                    <div>
+                        <h1>Lista de compras</h1>
+                        <p>Organize os materiais que sua confecção precisa comprar.</p>
+                    </div>
+                    <button class="botao-principal" id="btnAdd" type="button">
+                        <i data-lucide="plus"></i> Adicionar item
+                    </button>
+                </section>
+
+                <section class="resumo-cards" aria-label="Resumo da lista">
+                    <div class="resumo-card">
+                        <div class="resumo-icone"><i data-lucide="shopping-bag"></i></div>
+                        <div class="resumo-texto">
+                            <small>Total estimado</small>
+                            <strong id="totalTop">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="resumo-card contador">
+                        <small>Itens na lista</small>
+                        <strong id="countTop">0</strong>
+                        <small>materiais</small>
+                    </div>
+                </section>
+
+                <section class="painel tabela-painel">
+                    <div class="filtros">
+                        <label class="busca">
+                            <i data-lucide="search"></i>
+                            <input id="q" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item" autocomplete="off">
+                        </label>
+
+                        <select id="cat" class="seletor" aria-label="Filtrar por categoria"></select>
+
+                        <span class="contagem" id="results"></span>
+                    </div>
+
+                    <div class="tabela-rolagem">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade</th>
+                                    <th>Unidade</th>
+                                    <th>Valor unitário</th>
+                                    <th>Valor total</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="vazio" id="empty" hidden>Nenhum item encontrado. Ajuste a busca ou adicione um novo material.</div>
+
+                    <div class="rodape-total">
+                        <span id="footLabel"></span>
+                        <strong id="totalFoot">R$ 0,00</strong>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Janela: adicionar/editar item -->
+    <dialog id="dlg">
+        <form id="form" method="dialog" novalidate>
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">LISTA DE COMPRAS</small>
+                    <h3 id="dlgTitle">Adicionar item</h3>
+                </div>
+                <button type="button" class="fechar" id="btnX" aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <label>Nome do item<input id="fNome" required maxlength="60" placeholder="Ex.: Linho Misto Cru"></label>
+            <label>Observação (opcional)<input id="fObs" maxlength="80" placeholder="Ex.: Priorizar tom natural."></label>
+
+            <div class="row">
+                <label>Categoria<select id="fCat" class="seletor"></select></label>
+                <label>Unidade
+                    <select id="fUni" class="seletor">
+                        <option>metros</option><option>unidades</option><option>cones</option><option>rolos</option><option>kg</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="row">
+                <label>Quantidade<input id="fQtd" type="number" min="1" step="1" inputmode="numeric"></label>
+                <label>Valor unitário (R$)<input id="fVal" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+
+            <div class="err" id="err" role="alert"></div>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-secundario" id="btnCancel">Cancelar</button>
+                <button type="submit" class="botao-principal" id="btnSave">Salvar item</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Janela: excluir item -->
+    <dialog id="dlgDel">
+        <form method="dialog" class="confirmar">
+            <div class="modal-topo">
+                <div>
+                    <small class="eyebrow">LISTA DE COMPRAS</small>
+                    <h3>Excluir item</h3>
+                </div>
+                <button type="button" class="fechar" id="delX" aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <p id="delText"></p>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao-secundario" id="delCancel">Cancelar</button>
+                <button type="button" class="botao-principal perigo" id="delOk">Excluir item</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="aviso" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../script.js"></script>
+    <script src="../perfil-usuario.js"></script>
+    <script src="../api.js"></script>
+    <script src="compras.js"></script>
+</body>
+</html>

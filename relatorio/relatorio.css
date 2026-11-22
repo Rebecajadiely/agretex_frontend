@@ -1,0 +1,201 @@
+/* Tela de Relatório mensal — usa a paleta e a estrutura de ../tela_inicial/tela_inicial.css
+   Obs.: o tela_inicial.css pinta TODO elemento com a cor grafite (* { color }),
+   por isso as cores de texto abaixo são aplicadas direto em cada elemento. */
+
+:root {
+    --gasto: #D98B2B;
+    --gasto-suave: #F8E9D2;
+    --gasto-texto: #8A5A1B;
+    --ganho: #5E8B4E;
+    --ganho-suave: #E6EEDF;
+    --ganho-texto: #3F5B35;
+    --perigo: #B3392F;
+}
+
+/* Cabeçalho da página */
+.cabecalho-relatorio {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+    margin-bottom: 24px;
+}
+.cabecalho-relatorio h1 { margin: 0 0 8px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 22px; }
+.cabecalho-relatorio p { margin: 0; font-size: 14px; color: var(--secundario); }
+
+/* Escolha do mês */
+.seletor-mes { display: flex; align-items: center; gap: 8px; }
+
+.botao-secundario {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 12px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.botao-secundario:hover { border-color: var(--ameixa); }
+.botao-secundario :is(i, svg) { width: 16px; height: 16px; }
+
+.seletor {
+    appearance: none;
+    padding: 11px 36px 11px 12px;
+    background-color: var(--branco);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23343434' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+.seletor:hover, .seletor:focus { border-color: var(--ameixa); }
+
+button:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ameixa);
+    outline-offset: 2px;
+}
+
+/* Aviso de erro */
+.erro-relatorio {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--perigo);
+    border-radius: 8px;
+    background-color: var(--perigo-suave, #FBEDEB);
+    font-size: 13px;
+    color: var(--perigo);
+}
+
+/* Cards de resumo */
+.resumo-relatorio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 24px; }
+
+.resumo-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+}
+.resumo-icone {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background-color: var(--ameixa-suave);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.resumo-icone :is(i, svg) { width: 20px; height: 20px; color: var(--ameixa); }
+.resumo-icone.gasto { background-color: var(--gasto-suave); }
+.resumo-icone.gasto :is(i, svg) { color: var(--gasto-texto); }
+.resumo-icone.ganho { background-color: var(--ganho-suave); }
+.resumo-icone.ganho :is(i, svg) { color: var(--ganho-texto); }
+
+.resumo-texto small { display: block; margin-bottom: 4px; font-size: 10px; color: var(--secundario); }
+.resumo-texto strong { display: block; font-family: Poppins, sans-serif; font-size: 24px; font-weight: 600; }
+.resumo-texto em { display: block; margin-top: 4px; font-size: 11px; font-style: normal; color: var(--secundario); }
+
+#card-saldo.positivo strong { color: var(--ganho-texto); }
+#card-saldo.negativo strong { color: var(--perigo); }
+#card-saldo.negativo .resumo-icone { background-color: var(--perigo-suave, #FBEDEB); }
+#card-saldo.negativo .resumo-icone :is(i, svg) { color: var(--perigo); }
+
+/* Painéis */
+.painel h3 { margin: 0; font-family: Poppins, sans-serif; font-weight: 500; font-size: 15px; }
+.comparativo, .historico, .nota-calculo { margin-bottom: 24px; }
+
+/* Gastos x ganhos */
+.barra-linha {
+    display: grid; grid-template-columns: 70px 1fr 120px; align-items: center; gap: 14px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+.barra-linha b { text-align: right; font-weight: 600; }
+.trilho { height: 14px; border-radius: 999px; background-color: var(--creme); overflow: hidden; }
+.barra { height: 100%; width: 0; border-radius: 999px; transition: width .35s ease; }
+.barra.gasto { background-color: var(--gasto); }
+.barra.ganho { background-color: var(--ganho); }
+
+/* Últimos 6 meses */
+.historico-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.legenda { display: flex; gap: 16px; font-size: 11px; color: var(--secundario); }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.ponto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.ponto.gasto { background-color: var(--gasto); }
+.ponto.ganho { background-color: var(--ganho); }
+
+.colunas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.coluna {
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+    padding: 12px 8px 10px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: Inter, sans-serif;
+    cursor: pointer;
+}
+.coluna:hover { background-color: var(--linha-hover, color-mix(in srgb, var(--creme) 45%, white)); }
+.coluna.atual { border-color: var(--ameixa); background-color: var(--ameixa-suave); }
+.coluna-barras { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 140px; }
+.coluna-barras i { display: block; width: 20px; min-height: 0; border-radius: 5px 5px 0 0; transition: height .35s ease; }
+.coluna-barras i.gasto { background-color: var(--gasto); }
+.coluna-barras i.ganho { background-color: var(--ganho); }
+.coluna-mes { font-size: 12px; font-weight: 600; text-transform: capitalize; }
+.coluna-saldo { font-size: 10px; color: var(--secundario); }
+.coluna-saldo.negativo { color: var(--perigo); }
+.dica-historico { margin: 12px 0 0; font-size: 11px; color: var(--secundario); }
+
+/* Histórico de entradas e saídas */
+.movimentos { margin-bottom: 24px; padding: 0; overflow: hidden; }
+.movimentos-topo {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 20px 22px 16px;
+}
+.movimentos-topo p { margin: 6px 0 0; font-size: 12px; color: var(--secundario); }
+
+.movimentos .tabela-rolagem { overflow-x: auto; }
+.tabela-mov { width: 100%; min-width: 760px; border-collapse: collapse; }
+.tabela-mov th {
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 9px; font-weight: bold; letter-spacing: 1.25px; text-transform: uppercase;
+    color: var(--secundario);
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+.tabela-mov td { padding: 14px 18px; font-size: 12px; border-bottom: 1px solid var(--borda); }
+.tabela-mov tbody tr:last-child td { border-bottom: 0; }
+.tabela-mov tbody tr:hover { background-color: var(--linha-hover, color-mix(in srgb, var(--creme) 45%, white)); }
+.tabela-mov td.data, .tabela-mov td.obs { color: var(--secundario); }
+.tabela-mov td.data { white-space: nowrap; }
+.tabela-mov td.material { font-weight: 600; }
+.tabela-mov td.qtd, .tabela-mov td.valor { white-space: nowrap; font-weight: 600; }
+.tabela-mov td.vazio { text-align: center; padding: 36px 18px; color: var(--secundario); font-weight: 400; }
+
+/* Entrada = gasto (laranja) · Saída = ganho (verde), as mesmas cores dos cartões acima */
+.chip-mov {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px; font-weight: 500;
+}
+.chip-mov.entrada { background-color: var(--gasto-suave); color: var(--gasto-texto); }
+.chip-mov.saida { background-color: var(--ganho-suave); color: var(--ganho-texto); }
+
+/* Nota de como calcula */
+.nota-calculo { display: flex; gap: 14px; align-items: flex-start; }
+.nota-calculo > :is(i, svg) { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; color: var(--ameixa); }
+.nota-calculo strong { display: block; margin-bottom: 8px; font-size: 13px; }
+.nota-calculo ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: var(--secundario); }
+
+/* Telas menores */
+@media (max-width: 900px) {
+    .cabecalho-relatorio { flex-direction: column; }
+    .seletor-mes { width: 100%; }
+    .seletor-mes .seletor { flex: 1; min-width: 0; }
+    .resumo-relatorio { grid-template-columns: 1fr; }
+    .barra-linha { grid-template-columns: 56px 1fr 96px; gap: 10px; }
+    .colunas { gap: 4px; }
+    .movimentos-topo { flex-direction: column; align-items: stretch; }
+    .coluna-barras i { width: 12px; }
+}

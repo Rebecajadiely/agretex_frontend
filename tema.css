@@ -1,0 +1,65 @@
+/* Modo escuro do Agretex.
+   Carregue DEPOIS do CSS da tela e do componentes.css.
+   A cor das telas vem de variáveis (:root). No modo escuro só trocamos o valor delas:
+   html[data-tema="escuro"] tem mais peso que :root, então vale em todas as telas.
+
+   Atenção ao nome das variáveis: --branco é a cor dos CARTÕES e --grafite é a do TEXTO.
+   No escuro, --branco vira cinza escuro e --grafite vira claro. */
+
+/* ---------- Valores do modo claro para as variáveis novas ---------- */
+:root {
+    --linha-hover: color-mix(in srgb, var(--creme) 45%, white);   /* linha da tabela sob o mouse */
+    --ameixa-6: color-mix(in srgb, var(--ameixa) 6%, white);      /* notificação não lida */
+    --perigo-suave: #FBEDEB;                                      /* fundo de erro / saldo negativo */
+    --veu: color-mix(in srgb, var(--grafite) 45%, transparent);   /* fundo atrás de janelas */
+}
+
+/* ---------- Modo escuro ---------- */
+html[data-tema="escuro"] {
+    color-scheme: dark;     /* campos, barras de rolagem e calendário nativos também escurecem */
+
+    --creme: #1B1819;       /* fundo das telas */
+    --branco: #262123;      /* cartões, campos e menu lateral */
+    --grafite: #EDE7E4;     /* textos e ícones neutros */
+    --borda: #3D3639;
+    --secundario: #A79DA2;
+    --ameixa: #C79BB8;      /* mais clara, para aparecer no fundo escuro */
+    --mostarda: #D5AD50;
+
+    --ameixa-suave: color-mix(in srgb, var(--ameixa) 16%, var(--branco));
+    --mostarda-suave: color-mix(in srgb, var(--mostarda) 18%, var(--branco));
+    --linha-hover: color-mix(in srgb, var(--ameixa) 7%, var(--branco));
+    --ameixa-6: color-mix(in srgb, var(--ameixa) 9%, var(--branco));
+    --veu: rgba(0, 0, 0, .65);
+
+    /* erro */
+    --perigo: #E5776D;
+    --perigo-suave: #3D2220;
+
+    /* Estoque: disponível / baixo */
+    --disponivel-fundo: #24331F;
+    --disponivel-texto: #A9CF9B;
+    --disponivel-ponto: #7FB36E;
+    --baixo-fundo: #3A2E1C;
+    --baixo-texto: #E8B877;
+    --baixo-ponto: #E39B3E;
+
+    /* Relatório: gasto / ganho */
+    --gasto: #E39B3E;
+    --gasto-suave: #3A2E1C;
+    --gasto-texto: #E8B877;
+    --ganho: #7FB36E;
+    --ganho-suave: #24331F;
+    --ganho-texto: #A9CF9B;
+}
+
+/* O logo é escuro (#401B2C) e some no menu escuro: usa a versão toda branca */
+html[data-tema="escuro"] aside .logo img { filter: brightness(0) invert(1); }
+
+/* Chave liga/desliga: a bolinha precisa aparecer nos dois estados */
+html[data-tema="escuro"] .chave span { background-color: var(--secundario); }
+html[data-tema="escuro"] .chave[aria-checked="true"] span { background-color: var(--branco); }
+
+/* Sombras sobre fundo escuro precisam ser mais fortes para serem notadas */
+html[data-tema="escuro"] .aviso { box-shadow: 0 12px 36px rgba(0, 0, 0, .55); }
+html[data-tema="escuro"] body.menu-aberto aside { box-shadow: 0 0 40px rgba(0, 0, 0, .6); }

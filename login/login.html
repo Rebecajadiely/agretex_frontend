@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+  <link rel="icon" href="../assets/agretex vertical.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Lado esquerdo -->
+  <section class="hero">
+    <div class="marca">
+      <img src="../assets/agretex_logo.svg" alt="Agretex">
+    </div>
+    <div class="slogan">Gestão simples para quem cria</div>
+
+    <h1>Organize sua confecção com mais facilidade.</h1>
+    <p>Estoque, compras e preços reunidos em um só lugar para você cuidar do que realmente importa.</p>
+
+    <div class="ilustracao" aria-hidden="true">
+      <!-- carretel de linha -->
+      <svg width="120" height="100" viewBox="0 0 120 100">
+        <defs><filter id="sombra"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-opacity=".25"/></filter></defs>
+        <g filter="url(#sombra)" transform="rotate(-6 60 50)">
+          <ellipse cx="60" cy="16" rx="50" ry="7" fill="#e6dcc6"/>
+          <path d="M14 20 L18 78 Q60 90 102 78 L106 20 Q60 32 14 20Z" fill="#f4efe4"/>
+          <g stroke="#b9a9b0" stroke-width="3" opacity=".8">
+            <path d="M15 32 Q60 44 105 32"/><path d="M16 44 Q60 56 104 44"/>
+            <path d="M17 56 Q60 68 103 56"/><path d="M18 68 Q60 80 102 68"/>
+          </g>
+          <ellipse cx="60" cy="80" rx="50" ry="7" fill="#e6dcc6"/>
+        </g>
+      </svg>
+      <!-- linha ondulada -->
+      <svg width="520" height="110" viewBox="0 0 520 110" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.3">
+        <path d="M0 40 C40 20 80 30 130 70 C170 100 210 80 260 40 C320 -5 380 10 520 90"/>
+        <path d="M40 95 C90 70 150 85 205 100"/>
+      </svg>
+    </div>
+
+    <div class="rodape">Feito para simplificar a rotina da sua confecção.</div>
+  </section>
+
+  <!-- Lado direito -->
+  <main class="lado-form">
+    <div class="cartao">
+      <span class="etiqueta">Bem-vinda de volta</span>
+      <h2>Bem-vindo ao Agretex</h2>
+      <p class="sub">Acesse sua conta para continuar organizando sua produção.</p>
+
+        <form id="form-login" novalidate>    
+        <label for="email">E-mail ou CPF</label>
+
+        <div class="campo">
+          <svg class="icone-esq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input type="text" id="email" placeholder="E-mail ou CPF (somente números)" autocomplete="username">
+        </div>
+
+        <label for="senha">Senha</label>
+        <div class="campo sem-icone">
+          <input type="password" id="senha" placeholder="Digite sua senha" autocomplete="current-password">
+          <button type="button" class="olho" id="mostrar" aria-label="Mostrar senha" aria-pressed="false">
+            <!-- olho fechado: a senha está escondida -->
+            <svg id="olho-fechado" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+            <!-- olho aberto: a senha está visível -->
+            <svg id="olho-aberto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <div class="linha-opcoes">
+          <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar de mim</label>
+          <a href="#">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="botao">
+          Entrar
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <div class="separador">ou</div>
+      <p class="criar">Ainda não tem uma conta? <a href="../cadastro/cadastro.html">Criar conta</a></p>
+    </div>
+  </main>
+  <script src="../api.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

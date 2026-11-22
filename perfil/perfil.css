@@ -1,0 +1,196 @@
+/* Tela de Perfil — usa a paleta e a estrutura de ../tela_inicial/tela_inicial.css
+   Obs.: o tela_inicial.css pinta TODO elemento com a cor grafite (* { color }),
+   por isso as cores de texto abaixo são aplicadas direto em cada elemento. */
+
+:root {
+    --perigo: #B3392F; /* só para mensagem de erro */
+}
+
+/* Largura do conteúdo desta tela */
+.container-perfil { max-width: 1050px; }
+
+/* Sino do cabeçalho como link */
+a.notificacao { text-decoration: none; }
+
+/* Cabeçalho da página */
+.cabecalho-perfil {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+    margin-bottom: 24px;
+}
+.cabecalho-perfil h1 { margin: 0 0 8px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 22px; }
+.cabecalho-perfil p { margin: 0; font-size: 14px; color: var(--secundario); }
+
+/* Botões */
+.botao-principal, .botao-secundario {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+.botao-principal { background-color: var(--ameixa); border: 1px solid var(--ameixa); }
+.botao-principal, .botao-principal * { color: var(--branco); }
+.botao-principal:hover { background-color: color-mix(in srgb, var(--ameixa) 88%, black); }
+
+.botao-secundario { background-color: var(--branco); border: 1px solid var(--borda); }
+.botao-secundario :is(i, svg) { width: 16px; height: 16px; color: var(--ameixa); }
+.botao-secundario:hover { border-color: var(--ameixa); }
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--ameixa);
+    outline-offset: 2px;
+}
+
+/* Cartão do usuário */
+.cartao-usuario {
+    display: flex; align-items: center; gap: 22px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.avatar { background-size: cover; background-position: center; }
+.avatar.com-foto { font-size: 0; }
+.avatar-grande { width: 80px; height: 80px; font-size: 26px; flex-shrink: 0; }
+
+.cartao-texto { flex: 1; min-width: 0; }
+.cartao-texto h2 { margin: 0 0 6px; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 500; letter-spacing: 0; }
+.cartao-texto p { margin: 0 0 10px; font-size: 12px; color: var(--secundario); }
+.cartao-texto small { font-size: 10px; color: var(--secundario); }
+
+/* Colunas */
+.colunas-perfil { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.coluna-direita { display: flex; flex-direction: column; gap: 18px; }
+
+/* Cabeçalho dos painéis */
+.painel-cabecalho {
+    display: flex; align-items: center; gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+.painel-cabecalho h3 { margin: 0 0 4px; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 500; }
+.painel-cabecalho small { font-size: 10px; color: var(--secundario); }
+
+.icone-quadrado {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background-color: var(--ameixa-suave);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.icone-quadrado :is(i, svg) { width: 18px; height: 18px; color: var(--ameixa); }
+
+/* Formulário */
+form { display: flex; flex-direction: column; gap: 18px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+form label { display: flex; flex-direction: column; gap: 8px; font-size: 11px; font-weight: 600; }
+form input {
+    width: 100%;
+    padding: 13px 14px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+}
+form input:focus { border-color: var(--ameixa); }
+form input.invalido { border-color: var(--perigo); }
+
+.form-rodape {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+}
+.err { min-height: 14px; font-size: 11px; color: var(--perigo); }
+
+/* Preferências de notificação */
+.preferencias { list-style: none; margin: 0; padding: 0; }
+.preferencias li {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borda);
+}
+.preferencias li:first-child { padding-top: 0; }
+.preferencias li:last-child { padding-bottom: 0; border-bottom: 0; }
+.preferencias strong { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; }
+.preferencias small { font-size: 9px; color: var(--secundario); }
+
+/* Chave liga/desliga */
+.chave {
+    position: relative;
+    width: 40px; height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    background-color: var(--borda);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color .2s;
+}
+.chave span {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background-color: var(--branco);
+    transition: transform .2s;
+}
+.chave[aria-checked="true"] { background-color: var(--ameixa); }
+.chave[aria-checked="true"] span { transform: translateX(18px); }
+
+/* Lista de links (ajuda, sobre, privacidade) */
+.lista-links { padding: 0; overflow: hidden; }
+
+.link-linha {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--borda);
+    text-decoration: none;
+}
+.link-linha:last-child { border-bottom: 0; }
+.link-linha:hover { background-color: var(--linha-hover, color-mix(in srgb, var(--creme) 45%, white)); }
+.link-linha > :is(i, svg) { width: 18px; height: 18px; color: var(--ameixa); flex-shrink: 0; }
+.link-linha > div { flex: 1; min-width: 0; }
+.link-linha > :last-child { width: 16px; height: 16px; color: var(--grafite); }
+.link-linha strong { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 600; }
+.link-linha small { font-size: 9px; color: var(--secundario); }
+
+/* Aviso de confirmação */
+.aviso {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translate(-50%, 20px);
+    padding: 12px 18px;
+    font-size: 13px;
+    background-color: var(--branco);
+    border: 1px solid var(--ameixa);
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+}
+.aviso.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Telas médias */
+@media (max-width: 1000px) {
+    .colunas-perfil { grid-template-columns: 1fr; }
+}
+
+/* Telas menores */
+@media (max-width: 700px) {
+    .cabecalho-perfil { flex-direction: column; }
+    .cabecalho-perfil .botao-secundario { width: 100%; }
+    .cartao-usuario { flex-direction: column; align-items: flex-start; }
+    .cartao-usuario .botao-secundario { width: 100%; }
+    .row { grid-template-columns: 1fr; }
+    .form-rodape { flex-direction: column-reverse; align-items: stretch; }
+    .form-rodape .botao-principal { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso, .chave, .chave span { transition: none; }
+}
